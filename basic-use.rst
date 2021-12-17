@@ -12,8 +12,7 @@ Wiring of an instance is usually quite difficult to change after it is defined. 
 
 Each model should have an example layout, that should be pretty easy on the GPGPU, and it should be sufficient for test purposes.
 
-Usually, it should be enough to pip-install (or clone) the repo for a family, and then use that to build an instance. Something like
+Usually, it should be enough to pip-install (or clone) the repo for a family, and then use that to build an instance. Something like::
 
-```bash
-python3 pyhera.py --family abraxas --layout example build
-```
+  hera --family abraxas --layout example build
+
