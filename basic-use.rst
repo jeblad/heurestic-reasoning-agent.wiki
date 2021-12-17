@@ -16,5 +16,24 @@ Usually, it should be enough to pip-install (or clone) the repo for a family, an
 
 .. code-block:: bash
 
+  hera --family <family> --layout <layout> build
+
+where :code:`hera` is the command and `build` is the subcommand for the actual action. The arguments `<family>` and `<layout>` should be replaced with the actual names, for example `abraxas` and `example`.
+
+.. code-block:: bash
+
   hera --family abraxas --layout example build
 
+This should build a json-file in the current working directory, but it will not run the newly created instance.
+
+After building an agent, it can be identified either through `--identifier` or in some cases by `--name` if it is unique. Identifiers of UUID type should be close to unique, while a name could have a lot of collisions. An identifier could be partial as long as it uniquely identifies an agent in the given context. In the case of the subcommand `down` it means that if a single agent is running, then it is not necessary to provide any identifier.
+
+
+Running an instance
+-------------------
+
+Stopping an instance
+--------------------
+
+Destroying an instance
+----------------------
