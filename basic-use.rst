@@ -29,9 +29,7 @@ where :bash:`hera` is the command and :bash:`build` is the subcommand for the ac
 
   hera --family abraxas --layout example build
 
-This should build a JSON-file in the current working directory, but it will not run the newly created instance. Unless it is given an explicit file name, it will have the identifier as the file name. A newly built instance will be missing parts of the dynamic state. It is not only comatosed, it is dead, as it lacks the dynamic state. Typically, most or all weights will also be set to zero. 
-
-After building an agent, it can be identified either through :bash:`--identifier` or in some cases by :bash:`--callsign` if it is installed and unique in the context. Identifiers of UUID type should be close to unique, while a callsign could have a lot of collisions. An identifier could be partial as long as it uniquely identifies an agent in the given context. The partial identifier is the initial part of the UUID on a recognizable encoding.
+This should build a JSON-file in the current working directory, but it will not run the newly created instance. Unless it is given an explicit file name, it will have the identifier as the file name. A newly built instance will be missing parts of the dynamic state. It is not only comatosed, it is dead, as it lacks the dynamic state. Typically, most or all weights will also be set to zero as it lacks proper training. 
 
 :bash:`up` – Running an instance
 --------------------------------
@@ -50,7 +48,7 @@ Either an instance is upped by providing the filename, which also implicitly ins
 
   hera up <filename>
 
-or an agent is upped by a full or partial UUID if it is previously installed
+or an agent is upped by a full or partial UUID if it is previously installed, or on first up
 
 .. code-block:: bash
 
@@ -107,6 +105,8 @@ An agent is installed by providing the filename
 
   hera install <filename>
 
+After installing an agent, it can be identified either through :bash:`--identifier` or in some cases by :bash:`--callsign` if it is unique in the context. Identifiers of UUID type should be close to unique, while a callsign could have collisions. An identifier could be partial as long as it uniquely identifies an agent in the given context. The partial identifier is the initial part of the UUID on a recognizable encoding.
+
 :bash:`uninstall` – Uninstalling an instance
 ----------------------------------------
 
@@ -133,9 +133,9 @@ The signals used for communicating with the agent are
 
   - *SIGCONT* – Continue inner loop if stopped, and detach from terminal
   - *SIGSTOP* – Stop inner loop if running, and attach to terminal if in background
-  - *SIGTSTP* – Stop inner loop if terminal attached (ctrl-Z)
+  - *SIGTSTP* – Stop inner loop if terminal attached ([ctrl]+[Z])
   - *SIGHUP* – Hangup detected on controlling terminal, detach from terminal
-  - *SIGINT* – Go into standby mode
+  - *SIGINT* – Go into standby mode ([ctrl]+[C])
   - *SIGQUIT* – Terminate, update cache (i.e. do cleanup), and continue with a core dump
   - *SIGABRT* – Terminate, but don't update cache (i.e. no cleanup), and continue with a core dump
   - *SIGKILL* – Terminate, but don't update cache (i.e. no cleanup)
