@@ -56,7 +56,9 @@ or an agent is upped by a full or partial UUID if it is previously installed, or
 
 To both use an identifier (or a callsign) and a filename is an error.
 
-An upped (and thus running) agent can be stopped from the keyboard of a controlling terminal. Typically, this is done by sending a kill signal, usually bound to ctrl-c.
+When the agents resource requirements canʼt be satisfied, it will dump an error report. Usually that happen because the device has some hard limits and the agents resource requirements goes beyond those. This should happen before the inner loop is started. To check if the device has sufficient resources, use the `--simulate` argument. The agent will then do all the calculations, but not load code and data into the device.
+
+The inner loop for an upped (and thus running) agent can be stopped from the keyboard of a controlling terminal. Typically, this is done by sending a SIGTSTP signal, usually bound to [ctrl]+[z]. The agent will then go into debug mode. An agent that is in the background must be brouht into the foreground before the inner loop can be stopped. If the agent is completely detached from a terminal it can be reattached by the signal subcommand.
 
 :bash:`down` – Stopping an instance
 -----------------------------------
@@ -118,6 +120,15 @@ An agent is uninstalled by providing the identifier
 
   hera --uuid <full-or-partial-uuid> uninstall
 
+
+Parts of a brain can be extended after the initial configuration. Those parts are typically widths, heights, and depths, and in some cases dendrite and axon lengths, if those can be extended without conflicting offsets or the offsets can be recalculated.
+
+.. code-block:: bash
+
+  hera --uuid <full-or-partial-uuid> grow
+
+It is in general not possible to safely shrink a brain after initial configuration, without extensive retraining.
+
 :bash:`signal` – Signaling an instance
 ----------------------------------------
 
@@ -144,3 +155,49 @@ The signals used for communicating with the agent are
   - *SIGTTOU* – Terminal output from background process, content will be piped line-wise on stdout after a single signal
 
 The signals SIGTTIN and SIGTTOU pipes in and out from an assigned area in the agents instantiated brain, but through the controlling interface, giving an opportunity for the manager to enforce certain actions.
+
+:bash:`agents` – List installed agents
+----------------------------------------
+
+List installed agents for this user, a named user, or :bash:`--all` available agents.
+
+.. code-block:: bash
+
+  hera agents
+  hera agents --user <username>
+  hera agents --all
+
+This will not list agents residing in individual users own work directories.
+
+:bash:`devices` – List available devices
+----------------------------------------
+
+List all available devices on the host, without regard to whether the devices are usable.
+
+.. code-block:: bash
+
+  hera agents
+
+There are some limited filtering possibilities.
+
+:bash:`layouts` – List available layouts
+----------------------------------------
+
+List all available layouts for a given device.
+
+.. code-block:: bash
+
+  hera layouts --device <identifier>
+
+There are some limited filtering possibilities.
+
+:bash:`families` – List installed families
+------------------------------------------
+
+List installed families.
+
+*Not sure this is possible*
+
+.. code-block:: bash
+
+  hera families
